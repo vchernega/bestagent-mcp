@@ -22,11 +22,11 @@ All tools are read-only (`readOnlyHint: true`, `destructiveHint: false`). `find_
 
 ## Install
 
-- **Claude Code:** `claude mcp add --transport http bestagent https://bestagent-ai.com/mcp` or `/plugin marketplace add <this-repo>` then `/plugin install bestagent@bestagent-ai`
+- **Claude Code:** `claude mcp add --transport http bestagent https://bestagent-ai.com/mcp` or `/plugin marketplace add vchernega/bestagent-mcp` then `/plugin install bestagent@bestagent-ai`
 - **Claude (web/desktop):** Settings → Connectors → Add custom connector → `https://bestagent-ai.com/mcp`
 - **ChatGPT:** chatgpt.com/plugins → + → Add custom MCP server → URL above, no authentication → Create as a plugin
 - **OpenAI Codex:** `~/.codex/config.toml` → `[mcp_servers.bestagent]` `url = "https://bestagent-ai.com/mcp"`
-- **Gemini CLI:** `gemini extensions install <this-repo-url>`
+- **Gemini CLI:** `gemini extensions install https://github.com/vchernega/bestagent-mcp`
 - **Cursor / Windsurf:** `{"mcpServers":{"bestagent":{"type":"http","url":"https://bestagent-ai.com/mcp"}}}`
 - **VS Code:** `.vscode/mcp.json` → `{"servers":{"bestagent":{"type":"http","url":"https://bestagent-ai.com/mcp"}}}`
 
