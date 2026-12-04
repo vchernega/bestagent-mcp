@@ -1,0 +1,9 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.bestagent-ai/agent-directory",
+  "title": "BestAgent AI agent directory",
+  "description": "Find, compare and vet AI agents for business tasks from an independent, reviewed directory.",
+  "version": "1.0.0",
+  "websiteUrl": "https://bestagent-ai.com/mcp",
+  "remotes": [ { "type": "streamable-http", "url": "https://bestagent-ai.com/mcp" } ]
+}

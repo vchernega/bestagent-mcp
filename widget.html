@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:light dark;--bg:#fff;--fg:#17142d;--mut:#5b5872;--line:#e4e1f0;--acc:#6b55e6}
+@media (prefers-color-scheme:dark){:root{--bg:#14121f;--fg:#f1efff;--mut:#a9a5c2;--line:#2d2944;--acc:#b7a8ff}}
+body{margin:0;font:14px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--fg)}
+.wrap{padding:12px}.head{display:flex;align-items:center;gap:8px;margin-bottom:10px;font-weight:600}
+.logo{width:22px;height:22px;border-radius:6px;background:#b7a8ff;display:inline-block}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.card{border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:6px}
+.name{font-weight:650;font-size:15px}.vendor,.type{color:var(--mut);font-size:12.5px}
+.fit{font-size:13px}.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
+button{font:inherit;font-size:12.5px;border:1px solid var(--line);background:transparent;color:var(--acc);border-radius:8px;padding:5px 9px;cursor:pointer}
+.note{color:var(--mut);font-size:12px;margin-top:10px}.empty{color:var(--mut)}
+</style></head>
+<body><div class="wrap"><div class="head"><span class="logo"></span><span id="title">BestAgent AI</span></div><div id="out" class="empty">Loading…</div><div class="note" id="note"></div></div>
+<script>
+(function(){
+  var out=document.getElementById('out'),note=document.getElementById('note'),title=document.getElementById('title'),id=0;
+  function rpc(method,params){window.parent.postMessage({jsonrpc:'2.0',id:++id,method:method,params:params||{}},'*');}
+  function open(url){
+    if(window.openai&&window.openai.openExternal){window.openai.openExternal({href:url});return;}
+    rpc('ui/open-link',{url:url});
+  }
+  function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e;}
+  function card(a){
+    var c=el('div','card');c.appendChild(el('div','name',a.name||''));
+    if(a.vendor)c.appendChild(el('div','vendor',a.vendor+(a.category?' · '+a.category:'')));
+    if(a.type)c.appendChild(el('div','type',a.type));
+    if(a.best_for)c.appendChild(el('div','fit','Best for: '+a.best_for));
+    var r=el('div','row');
+    if(a.page){var b=el('button',null,'BestAgent review');b.onclick=function(){open(a.page)};r.appendChild(b);}
+    if(a.official_site){var o=el('button',null,'Official site');o.onclick=function(){open(a.official_site)};r.appendChild(o);}
+    c.appendChild(r);return c;
+  }
+  function render(d){
+    if(!d||typeof d!=='object'){return;}
+    var list=d.matches||d.alternatives||(d.a&&d.b?[d.a,d.b]:null)||(d.slug?[d]:null)||(d.agent&&typeof d.agent==='object'?[d.agent]:null);
+    out.className='';out.textContent='';
+    if(d.matches)title.textContent='BestAgent AI · agents for: '+(d.task||'');
+    else if(d.alternatives)title.textContent='BestAgent AI · alternatives to '+(d.agent||'');
+    else if(d.a&&d.b)title.textContent='BestAgent AI · '+d.a.name+' vs '+d.b.name;
+    if(!list||!list.length){out.className='empty';out.textContent=d.note||d.error||'No matching agents in the directory yet.';return;}
+    var g=el('div','grid');list.forEach(function(a){g.appendChild(card(a))});out.appendChild(g);
+    note.textContent=(d.how_to_decide?d.how_to_decide+' ':'')+'Independent, unpaid listings. Prices: see each vendor’s official site.';
+  }
+  window.addEventListener('message',function(e){
+    if(e.source!==window.parent)return;var m=e.data||{};
+    if(m.method==='ui/notifications/tool-result'&&m.params)render(m.params.structuredContent);
+  });
+  window.addEventListener('openai:set_globals',function(){if(window.openai&&window.openai.toolOutput)render(window.openai.toolOutput)});
+  if(window.openai&&window.openai.toolOutput)render(window.openai.toolOutput);
+  rpc('ui/initialize',{appInfo:{name:'BestAgent AI',version:'1.1.0'},appCapabilities:{},protocolVersion:'2026-01-26'});
+  setTimeout(function(){window.parent.postMessage({jsonrpc:'2.0',method:'ui/notifications/initialized',params:{}},'*')},0);
+})();
+</script></body></html>
