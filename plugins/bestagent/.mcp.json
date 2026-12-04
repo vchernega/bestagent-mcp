@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "bestagent": {
+      "type": "http",
+      "url": "https://bestagent-ai.com/mcp"
+    }
+  }
+}
