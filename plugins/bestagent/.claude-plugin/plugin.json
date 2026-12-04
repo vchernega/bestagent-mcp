@@ -14,5 +14,10 @@
     "mcp",
     "buyer-guide"
   ],
-  "license": "MIT"
+  "license": "MIT",
+  "displayName": "BestAgent AI",
+  "supportUrl": "https://bestagent-ai.com/mcp",
+  "repository": "https://github.com/vchernega/bestagent-mcp",
+  "documentationUrl": "https://bestagent-ai.com/mcp",
+  "termsOfServiceUrl": "https://bestagent-ai.com/terms"
 }
