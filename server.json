@@ -5,5 +5,14 @@
   "description": "Find, compare and vet AI agents for business tasks from an independent, reviewed directory.",
   "version": "1.0.0",
   "websiteUrl": "https://bestagent-ai.com/mcp",
-  "remotes": [ { "type": "streamable-http", "url": "https://bestagent-ai.com/mcp" } ]
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://bestagent-ai.com/mcp"
+    }
+  ],
+  "repository": {
+    "url": "https://github.com/vchernega/bestagent-mcp",
+    "source": "github"
+  }
 }
