@@ -1,8 +1,8 @@
 {
   "name": "bestagent-ai",
   "owner": { "name": "BestAgent AI", "email": "hello@bestagent-ai.com" },
-  "metadata": { "description": "Find, compare and vet AI agents with the BestAgent AI directory.", "version": "1.1.0" },
+  "metadata": { "description": "Find, compare and vet AI agents with the BestAgent AI directory.", "version": "1.1.1" },
   "plugins": [
-    { "name": "bestagent", "source": "./plugins/bestagent", "description": "BestAgent AI agent directory: MCP server plus a skill for choosing AI agents.", "version": "1.1.0", "category": "productivity", "homepage": "https://bestagent-ai.com/mcp" }
+    { "name": "bestagent", "source": "./plugins/bestagent", "description": "BestAgent AI agent directory: MCP server plus a skill for choosing AI agents.", "version": "1.1.1", "category": "productivity", "homepage": "https://bestagent-ai.com/mcp" }
   ]
 }
