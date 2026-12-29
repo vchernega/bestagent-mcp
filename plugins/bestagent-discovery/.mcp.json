@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "bestagent-discovery": {
+      "type": "http",
+      "url": "https://bestagent-ai.com/discovery/mcp"
+    }
+  }
+}

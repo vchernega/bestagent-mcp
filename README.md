@@ -9,6 +9,17 @@ Your AI assistant can find, compare and vet AI agents for a business task and sh
 
 Other tool directories · <a href="https://toolindex.org/" rel="nofollow">ToolIndex</a>
 
+## BestAgent Discovery · search only
+
+[Search by task](https://bestagent-ai.com/discovery/) or connect `com.bestagent-ai/discovery` from the [official registry](https://registry.modelcontextprotocol.io/v0.1/servers/com.bestagent-ai%2Fdiscovery/versions/latest). This separate endpoint exposes only `find_mcp_server` and `top_mcp_servers`. It never runs a suggested server. Omit secrets and personal information from searches.
+
+- **Claude Code** — `/plugin marketplace add vchernega/bestagent-mcp`, then `/plugin install bestagent-discovery@bestagent-ai`.
+- **Codex** — `codex mcp add bestagent-discovery --url https://bestagent-ai.com/discovery/mcp`.
+- **Cursor** — merge the [MCP configuration](https://bestagent-ai.com/discovery/mcp.json) into your existing `mcpServers` map using the `bestagent-discovery` entry.
+- **OpenClaw and Agent Skills** — review [the skill](./plugins/bestagent-discovery/skills/bestagent-discovery/SKILL.md) and extract the [skill folder](https://bestagent-ai.com/discovery/bestagent-discovery.zip) under the workspace skills directory. It can fall back to the read-only [HTTP API](https://bestagent-ai.com/discovery/openapi.json).
+
+Try “Which hosted MCP servers support HubSpot CRM with OAuth? Compare the sources and explain the trade-offs.” Check the [catalog sources](https://bestagent-ai.com/discovery/NOTICE.txt) and [verification policy](https://bestagent-ai.com/discovery/bot) before installing any provider.
+
 ## Find an MCP server for a task
 
 Connect to the hosted endpoint above. For an MCP search, use `find_mcp_server`. For an AI agent search, use `find_agent`. Both require a non-empty `task`. These examples show the arguments, without the JSON-RPC envelope.

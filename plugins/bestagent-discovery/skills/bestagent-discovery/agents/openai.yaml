@@ -1,0 +1,4 @@
+interface:
+  display_name: "BestAgent MCP Discovery"
+  short_description: "Compare MCP servers by task, access and evidence"
+  default_prompt: "Use $bestagent-discovery to compare MCP servers for my task and explain the trade-offs."

@@ -1,0 +1,11 @@
+{
+  "name": "bestagent-discovery",
+  "version": "1.0.0",
+  "description": "Find and compare MCP servers by task, access method and sources with two read-only search tools.",
+  "author": {
+    "name": "BestAgent AI",
+    "url": "https://bestagent-ai.com"
+  },
+  "homepage": "https://bestagent-ai.com/discovery/",
+  "license": "MIT"
+}
