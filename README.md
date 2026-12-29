@@ -7,6 +7,8 @@ Your AI assistant can find, compare and vet AI agents for a business task and sh
 - **Official MCP Registry:** `com.bestagent-ai/agent-directory`
 - **Docs:** https://bestagent-ai.com/mcp · **For AI agents:** https://bestagent-ai.com/for-ai-agents
 
+Other tool directories · <a href="https://toolindex.org/" rel="nofollow">ToolIndex</a>
+
 ## Find an MCP server for a task
 
 Connect to the hosted endpoint above. For an MCP search, use `find_mcp_server`. For an AI agent search, use `find_agent`. Both require a non-empty `task`. These examples show the arguments, without the JSON-RPC envelope.
@@ -55,4 +57,4 @@ Directory requests are sent to BestAgent AI over HTTPS. The service keeps aggreg
 
 The [MIT license](LICENSE) covers this repository's code. The hosted service also provides capabilities beyond this repository's local implementation.
 
-[Privacy](https://bestagent-ai.com/privacy) · [Terms](https://bestagent-ai.com/terms) · Other tool directories · <a href="https://toolindex.org/" rel="nofollow">ToolIndex</a>
+[Privacy](https://bestagent-ai.com/privacy) · [Terms](https://bestagent-ai.com/terms)
