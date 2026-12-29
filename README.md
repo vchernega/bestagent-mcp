@@ -1,5 +1,7 @@
 # BestAgent AI — MCP server for choosing AI agents
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-vchernega-bestagent-mcp-42409e01/badge.svg)](https://www.tensorblock.co/mcp/servers/github-vchernega-bestagent-mcp-42409e01)
+
 Public, read-only MCP server for the [BestAgent AI](https://bestagent-ai.com) independent AI agent directory.
 Your AI assistant can find, compare and vet AI agents for a business task and show the results as cards.
 
