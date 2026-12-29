@@ -1,13 +1,28 @@
 # BestAgent AI — MCP server for choosing AI agents
 
-Public, read-only MCP server for the [BestAgent AI](https://bestagent-ai.com) independent AI agent directory.
+Search the [BestAgent AI](https://bestagent-ai.com) directory for AI agents and MCP servers. The directory tools are read-only.
 Your AI assistant can find, compare and vet AI agents for a business task and show the results as cards.
 
 - **Endpoint:** `https://bestagent-ai.com/mcp` (Streamable HTTP, no key, 300 tool calls per client per day)
 - **Official MCP Registry:** `com.bestagent-ai/agent-directory`
 - **Docs:** https://bestagent-ai.com/mcp · **For AI agents:** https://bestagent-ai.com/for-ai-agents
 
-## Tools
+## Find an MCP server for a task
+
+Connect to the hosted endpoint above. For an MCP search, use `find_mcp_server`. For an AI agent search, use `find_agent`. Both require a non-empty `task`. These examples show the arguments, without the JSON-RPC envelope.
+
+| Goal | Tool | Arguments |
+|---|---|---|
+| Find hosted CRM integrations | `find_mcp_server` | `{"task":"look up contacts in a CRM","remote_only":true,"limit":3}` |
+| Require an editorial score | `find_mcp_server` | `{"task":"query PostgreSQL","rated_only":true,"limit":3}` |
+| Compare ranked tools in a topic | `top_mcp_servers` | `{"topic":"analytics","limit":5}` |
+| Find an AI agent | `find_agent` | `{"task":"triage support tickets"}` |
+
+Show the source, reason for the match, and any ownership or placement disclosure alongside each result. An unscored listing has no editorial rating. Check the provider's documentation and permissions before connecting. Search alone does not install or run a recommended server.
+
+[Search on the web](https://bestagent-ai.com/mcp-search) · [Rating method and categories](https://bestagent-ai.com/mcp-servers) · [Submit a server for review](https://bestagent-ai.com/mcp-servers/submit)
+
+## AI agent directory tools
 
 | Tool | Call it when |
 |---|---|
@@ -18,7 +33,11 @@ Your AI assistant can find, compare and vet AI agents for a business task and sh
 | `red_flags` | the user is about to buy, sign up or connect real accounts |
 | `pilot_plan` | the user has decided to try an agent |
 
-All tools are read-only (`readOnlyHint: true`, `destructiveHint: false`). `find_agent`, `agent_details`, `compare_agents` and `alternatives` render agent cards through MCP Apps (`ui://bestagent/agents.html`) in ChatGPT and Claude.
+The six directory tools above are read-only. `find_agent`, `agent_details`, `compare_agents` and `alternatives` render agent cards through MCP Apps (`ui://bestagent/agents.html`) in ChatGPT and Claude.
+
+### Hosted endpoint and permissions
+
+The hosted endpoint also advertises `market_*` tools for a test marketplace. Some of those tools change state, including test orders and messages. They are not required for discovery. For search-only clients, allow only the search tools you need. Inspect `tools/list` before granting permissions.
 
 ## Install
 
@@ -30,14 +49,10 @@ All tools are read-only (`readOnlyHint: true`, `destructiveHint: false`). `find_
 - **Cursor / Windsurf:** `{"mcpServers":{"bestagent":{"type":"http","url":"https://bestagent-ai.com/mcp"}}}`
 - **VS Code:** `.vscode/mcp.json` → `{"servers":{"bestagent":{"type":"http","url":"https://bestagent-ai.com/mcp"}}}`
 
-## Privacy
+## Data and source
 
-The server stores no request arguments and no IP addresses on disk, only daily per-tool call counts. Listings are editorial and unpaid. Prices are never quoted; see each vendor's official site.
+Directory requests are sent to BestAgent AI over HTTPS. The service keeps aggregate usage and error counts. Avoid personal data, customer files and credentials in search queries. Verify current prices and terms with each vendor.
 
-## Source
+The [MIT license](LICENSE) covers this repository's code. The hosted service also provides capabilities beyond this repository's local implementation.
 
-`server.py` (Python standard library) and `widget.html` are the code running in production. License: MIT.
-
-## Privacy
-
-Privacy policy: https://bestagent-ai.com/privacy · Terms: https://bestagent-ai.com/terms
+[Privacy](https://bestagent-ai.com/privacy) · [Terms](https://bestagent-ai.com/terms) · Other tool directories · <a href="https://toolindex.org/" rel="nofollow">ToolIndex</a>
