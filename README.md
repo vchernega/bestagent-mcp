@@ -9,6 +9,10 @@ Your AI assistant can find, compare and vet AI agents for a business task and sh
 
 Other tool directories · <a href="https://toolindex.org/" rel="nofollow">ToolIndex</a>
 
+<a href="https://bestagent-ai.com/discovery/status/agent-directory-7f3daf82c56c" rel="nofollow"><img src="https://bestagent-ai.com/discovery/badge/agent-directory-7f3daf82c56c.svg?v=1" alt="BestAgent AI main MCP protocol status"></a>
+
+This check covers the main server’s tool list. It does not test tool behavior or certify security. For a Russian-language AI agent directory see our affiliated project <a href="https://agentiii.ru/mcp/" rel="nofollow">Агенты ИИ</a>.
+
 ## BestAgent Discovery · search only
 
 [Search by task](https://bestagent-ai.com/discovery/) or connect `com.bestagent-ai/discovery` from the [official registry](https://registry.modelcontextprotocol.io/v0.1/servers/com.bestagent-ai%2Fdiscovery/versions/latest). This separate endpoint exposes only `find_mcp_server` and `top_mcp_servers`. It never runs a suggested server. Omit secrets and personal information from searches.
